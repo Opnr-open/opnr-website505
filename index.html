@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Opnr – New places, real discounts</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAF7;--card:#fff;--ink:#14161A;--mute:#5A5F69;--line:#E6E2D8;--ph1:#EDE9E0;--ph2:#F4F1EA;--ac:#D93A15;--onac:#fff;--inv:#14161A;--oninv:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121316;--card:#1B1D22;--ink:#F2F1ED;--mute:#A6ABB5;--line:#2B2E35;--ph1:#23262C;--ph2:#2A2D34;--ac:#FF7A59;--onac:#14161A;--inv:#26292F;--oninv:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121316;--card:#1B1D22;--ink:#F2F1ED;--mute:#A6ABB5;--line:#2B2E35;--ph1:#23262C;--ph2:#2A2D34;--ac:#FF7A59;--onac:#14161A;--inv:#26292F;--oninv:#fff;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;letter-spacing:-.5px;line-height:1.1}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 24px}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;text-decoration:none;letter-spacing:-.5px}
+.logo b{color:var(--ac)}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:24px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.btn.dk{background:var(--ink);color:var(--bg)}
+.chip{min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ph{background:repeating-linear-gradient(45deg,var(--ph1),var(--ph1) 12px,var(--ph2) 12px,var(--ph2) 24px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.badge{display:inline-block;font-weight:600;font-size:12px;padding:5px 11px;border-radius:14px;background:var(--ac);color:var(--onac)}
+.badge.g{background:transparent;border:1px solid var(--line);color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.biz{text-decoration:none;display:block;overflow:hidden;transition:transform .15s}
+.biz:hover{transform:translateY(-3px)}
+.biz .ph{height:150px;padding:14px;display:flex;justify-content:space-between;align-items:flex-start}
+.biz .in{padding:16px;display:flex;flex-direction:column;gap:6px}
+.mute{color:var(--mute)}
+section.blk{padding:56px 0}
+input,select,textarea{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+.two{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="nav wrap" style="max-width:1180px">
+<a class="logo" href="#home">Opnr<b>.</b></a>
+<nav style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+<button class="chip" style="border:0;background:transparent" onclick="go('how')">How it works</button>
+<button class="chip" style="border:0;background:transparent" onclick="go('biz')">For businesses</button>
+<a class="btn dk" href="#list">List your business</a>
+</nav></div></header>
+<main id="app"></main>
+<footer><div class="wrap">Opnr · Listings shown here are sample data for demonstration. Discounts are offered by the businesses themselves.</div></footer>
+
+<script>
+const B=[
+{id:'brew-lane',name:'Brew Lane Café',cat:'Café',area:'Old Town',dis:'20% off',off:'20% off your first order',desc:'A small specialty café with single-origin coffee, fresh pastries and a quiet corner for working.',items:[['Signature latte','Single-origin espresso with steamed milk'],['Cinnamon roll','Baked fresh every morning'],['Cold brew','Slow-steeped for 18 hours']],hours:'Daily, 8 am – 11 pm',addr:'12 Market Street, Old Town'},
+{id:'sharp-cut',name:'Sharp Cut Studio',cat:'Salon',area:'Downtown',dis:'15% off',off:'15% off any haircut or styling',desc:'A modern salon for cuts, color and grooming, run by stylists with over ten years of experience.',items:[['Haircut and styling','Consultation included'],['Beard trim','Hot towel finish'],['Hair color','Full or partial']],hours:'Mon–Sat, 10 am – 9 pm',addr:'4 Central Avenue, Downtown'},
+{id:'iron-house',name:'Iron House Gym',cat:'Fitness',area:'Westside',dis:'First week free',off:'First week free, no card needed',desc:'A 24-hour gym with free weights, cardio zone and small-group classes.',items:[['Open gym access','Free weights and machines'],['Group classes','HIIT, yoga, strength'],['Personal training','One-to-one coaching']],hours:'Open 24 hours',addr:'88 Park Road, Westside'},
+{id:'golden-crust',name:'Golden Crust Bakery',cat:'Food',area:'Old Town',dis:'Buy 2 get 1',off:'Buy 2 get 1 free on all bread',desc:'Sourdough, buns and cakes baked on site each day with simple ingredients.',items:[['Sourdough loaf','Slow-fermented for 24 hours'],['Fresh buns','Soft, baked in small batches'],['Custom cakes','Order two days ahead']],hours:'Daily, 7 am – 9 pm',addr:'27 Baker Lane, Old Town'},
+{id:'fixit-hub',name:'FixIt Hub',cat:'Repair',area:'Downtown',dis:'Free checkup',off:'Free diagnosis plus 10% off repairs',desc:'Same-day phone and laptop repairs with a clear price quoted before any work starts.',items:[['Screen replacement','Most phones fixed in a day'],['Battery swap','Tested before you leave'],['Laptop cleanup','Speed and cooling service']],hours:'Mon–Sat, 11 am – 8 pm',addr:'9 Tech Plaza, Downtown'},
+{id:'bright-minds',name:'Bright Minds Tutoring',cat:'Learning',area:'Westside',dis:'Free trial',off:'Free first class, then 15% off the first month',desc:'Small-group tutoring in math, science and languages for school students.',items:[['Math and science','Grades 6 to 12'],['Language classes','Speaking and writing practice'],['Exam prep','Mock tests and feedback']],hours:'Mon–Sat, 3 pm – 8 pm',addr:'31 Learning Street, Westside'}
+];
+const CATS=['All','Café','Salon','Fitness','Food','Repair','Learning'];
+let cat='All',q='';
+const $=s=>document.querySelector(s);
+function ls(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function ss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function go(id){if(!(location.hash===''||location.hash==='#home')){location.hash='home';setTimeout(()=>go(id),60);return}const e=document.getElementById(id);if(e)e.scrollIntoView()}
+function card(b){return `<a class="biz card" href="#b-${b.id}"><div class="ph"><span class="badge">NEW</span><span class="badge g" style="background:var(--card)">Sample</span></div><div class="in"><h3 style="font-size:20px">${b.name}</h3><div class="mute">${b.cat} · ${b.area}</div><div style="font-weight:600;color:var(--ac)">${b.dis} · ${b.off}</div></div></a>`}
+function grid(){const l=B.filter(b=>(cat==='All'||b.cat===cat)&&(b.name+b.cat+b.area+b.off).toLowerCase().includes(q.toLowerCase()));$('#grid').innerHTML=l.length?l.map(card).join(''):'<p class="mute">No openings match yet. Try another category or search.</p>';document.querySelectorAll('[data-c]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.c===cat))}
+function setCat(c){cat=c;grid()}
+function setQ(v){q=v;grid()}
+function home(){
+$('#app').innerHTML=`
+<section class="wrap" style="padding-top:56px;padding-bottom:24px">
+<span class="badge">New this week near you</span>
+<h1 style="font-size:clamp(40px,7vw,76px);margin:16px 0;max-width:900px">Find new places before everyone else.</h1>
+<p class="mute" style="font-size:20px;max-width:640px;margin:0 0 24px">Fresh openings, each with a real discount for first-time visitors. Save your favorites, show the code at the counter, and enjoy.</p>
+<div style="max-width:520px"><label for="q" style="position:absolute;left:-9999px">Search new openings</label><input id="q" type="search" placeholder="Search cafés, salons, gyms…" oninput="setQ(this.value)"></div>
+</section>
+<section class="wrap" style="padding-top:16px"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">${CATS.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===cat}" onclick="setCat('${c}')">${c}</button>`).join('')}</div><div class="grid" id="grid"></div></section>
+<section class="blk wrap" id="how"><h2 style="font-size:36px;margin-bottom:24px">How it works</h2><div class="grid">
+${[['1','Discover','Browse new openings and see exactly what each business offers.'],['2','Claim','Tap “Claim this offer” to get your code and QR.'],['3','Enjoy','Show the code at the counter and get your discount.']].map(s=>`<div class="card" style="padding:24px"><div style="font-family:'Space Grotesk';font-size:40px;font-weight:700;color:var(--ac)">${s[0]}</div><h3 style="font-size:22px;margin:8px 0">${s[1]}</h3><p class="mute" style="margin:0">${s[2]}</p></div>`).join('')}</div></section>
+<section class="blk wrap" id="biz"><div class="card" style="padding:40px"><h2 style="font-size:36px">Just opened? Get your first customers.</h2><p class="mute" style="font-size:18px;max-width:640px">Opnr gives your new business a vibrant page with your location, offers and photos, and sends visitors to your door.</p>
+<div class="grid" style="margin:24px 0">
+${[['Launch','[PRICE]','A free or low-cost trial period to get your first visitors.'],['Standard','[PRICE] / month','A full listing page, redemption tracking and reviews from real customers.'],['Boost','[PRICE] / month','Top placement on the homepage and category pages.']].map(p=>`<div class="card" style="padding:20px;background:var(--bg)"><h3 style="font-size:20px">${p[0]}</h3><div style="font-weight:600;margin:6px 0">${p[1]}</div><p class="mute" style="margin:0">${p[2]}</p></div>`).join('')}</div>
+<a class="btn pri" href="#list">List your business</a></div></section>`;
+grid()}
+function detail(b){
+const cl=ls('opnr-claimed',{}),sv=ls('opnr-saved',{});
+const code=cl[b.id];
+$('#app').innerHTML=`<div class="wrap" style="padding-top:24px;padding-bottom:56px;display:flex;flex-direction:column;gap:28px">
+<a href="#home" class="mute" style="font-weight:600;text-decoration:none">← All new openings</a>
+<div class="ph" style="height:320px;border-radius:24px;display:flex;align-items:flex-end;padding:20px"><span class="badge g" style="background:var(--card)">Sample cover photo</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end">
+<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge">NEW</span><span class="badge g">Verified by Opnr</span></div>
+<h1 style="font-size:clamp(34px,6vw,52px)">${b.name}</h1><div class="mute" style="font-size:17px">${b.cat} · ${b.area}</div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.addr)}">Get directions</a><button class="btn" id="sv" onclick="save('${b.id}')">${sv[b.id]?'Saved ✓':'Save'}</button></div></div>
+<div class="two">
+<div style="flex:1 1 520px;display:flex;flex-direction:column;gap:36px;min-width:0">
+<section><h2 style="font-size:26px;margin-bottom:10px">About us</h2><p class="mute" style="font-size:18px;margin:0">${b.desc}</p></section>
+<section><h2 style="font-size:26px;margin-bottom:14px">What we offer</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">${b.items.map(i=>`<div class="card" style="overflow:hidden"><div class="ph" style="height:120px"></div><div style="padding:14px"><strong>${i[0]}</strong><div class="mute" style="font-size:14px">${i[1]}</div></div></div>`).join('')}</div></section>
+<section><h2 style="font-size:26px;margin-bottom:10px">Reviews from Opnr visitors</h2><div class="card" style="padding:22px;border-style:dashed" ><span class="mute">Reviews unlock after a visitor redeems the opening offer, so every review comes from a real customer.</span></div></section></div>
+<aside style="flex:1 1 320px;max-width:400px;display:flex;flex-direction:column;gap:16px;min-width:0">
+<div style="background:var(--inv);color:var(--oninv);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:14px">
+<span style="font-weight:600;font-size:13px;letter-spacing:1px;opacity:.75">OPENING OFFER</span>
+<div style="font-family:'Space Grotesk';font-size:48px;font-weight:700;line-height:1">${b.dis}</div><div style="opacity:.85">${b.off}</div>
+${code?`<div style="background:#fff;color:#14161A;border-radius:16px;padding:14px;display:flex;gap:14px;align-items:center"><div role="img" aria-label="QR code placeholder" style="width:80px;height:80px;flex:none;border:2px solid #14161A;border-radius:8px;background:repeating-linear-gradient(0deg,#14161A,#14161A 4px,#fff 4px,#fff 8px)"></div><div><div style="font-size:13px;color:#5A5F69">Show this at the counter</div><strong style="font-size:20px;letter-spacing:1px">${code}</strong></div></div>`:`<button class="btn pri" style="min-height:52px;font-size:17px" onclick="claim('${b.id}')">Claim this offer</button>`}</div>
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px"><div class="ph" style="height:140px;border-radius:12px;display:flex;align-items:center;justify-content:center"><span class="mute" style="font-size:14px">Map</span></div><div>${b.addr}</div><div class="mute">${b.hours}</div></div>
+</aside></div>
+<section><h2 style="font-size:26px;margin-bottom:14px">More new openings</h2><div class="grid">${B.filter(x=>x.id!==b.id).slice(0,3).map(card).join('')}</div></section></div>`}
+function claim(id){const c=ls('opnr-claimed',{});c[id]='OPNR-'+id.slice(0,3).toUpperCase()+Math.floor(100+Math.random()*900);ss('opnr-claimed',c);detail(B.find(b=>b.id===id))}
+function save(id){const s=ls('opnr-saved',{});s[id]=!s[id];ss('opnr-saved',s);$('#sv').textContent=s[id]?'Saved ✓':'Save'}
+function list(){
+$('#app').innerHTML=`<div class="wrap" style="padding-top:48px;padding-bottom:64px"><h1 style="font-size:clamp(34px,6vw,56px)">List your business on Opnr</h1><p class="mute" style="font-size:18px;max-width:620px">Tell us about your new business and the discount you will offer. Your page preview updates as you type.</p>
+<div class="two" style="margin-top:28px">
+<form id="f" style="flex:1 1 400px;display:flex;flex-direction:column;gap:16px;min-width:0" onsubmit="sub(event)">
+<div><label for="f-name">Business name</label><input id="f-name" required oninput="pv()"></div>
+<div><label for="f-cat">Category</label><select id="f-cat" onchange="pv()">${CATS.slice(1).map(c=>`<option>${c}</option>`).join('')}<option>Other</option></select></div>
+<div><label for="f-area">Area or neighborhood</label><input id="f-area" required oninput="pv()"></div>
+<div><label for="f-off">Opening discount for customers</label><input id="f-off" placeholder="e.g. 20% off your first order" required oninput="pv()"></div>
+<div><label for="f-desc">Short description</label><textarea id="f-desc" rows="4" oninput="pv()"></textarea></div>
+<div><label for="f-ct">Phone or WhatsApp</label><input id="f-ct" required></div>
+<button class="btn pri" style="min-height:52px;font-size:17px" type="submit">Request my listing</button>
+<div id="res"></div></form>
+<div style="flex:1 1 320px;max-width:420px;position:sticky;top:90px"><div class="mute" style="font-weight:600;margin-bottom:8px">Live preview</div>
+<div class="biz card" style="overflow:hidden"><div class="ph" style="height:150px;padding:14px"><span class="badge">NEW</span></div><div class="in"><h3 style="font-size:20px" id="p-n">Your business name</h3><div class="mute" id="p-c">Category · Area</div><div style="font-weight:600;color:var(--ac)" id="p-o">Your opening discount</div><p class="mute" style="margin:0;font-size:14px" id="p-d"></p></div></div></div></div></div>`}
+function pv(){const v=i=>$('#'+i).value.trim();$('#p-n').textContent=v('f-name')||'Your business name';$('#p-c').textContent=$('#f-cat').value+' · '+(v('f-area')||'Area');$('#p-o').textContent=v('f-off')||'Your opening discount';$('#p-d').textContent=v('f-desc')}
+function sub(e){e.preventDefault();const v=i=>$('#'+i).value.trim();const t=`Business: ${v('f-name')}\nCategory: ${$('#f-cat').value}\nArea: ${v('f-area')}\nOffer: ${v('f-off')}\nDescription: ${v('f-desc')}\nContact: ${v('f-ct')}`;
+$('#res').innerHTML=`<div class="card" style="padding:18px"><strong>Your request is ready.</strong><pre style="white-space:pre-wrap;font:inherit;margin:10px 0" class="mute">${esc(t)}</pre><button type="button" class="btn" id="cp">Copy details</button> <span class="mute" style="font-size:14px">Send them to the Opnr team to go live.</span></div>`;
+$('#cp').onclick=()=>{try{navigator.clipboard.writeText(t);$('#cp').textContent='Copied ✓'}catch(x){}}}
+function route(){const h=location.hash.slice(1)||'home';
+if(h==='list')list();else if(h.startsWith('b-')){const b=B.find(x=>x.id===h.slice(2));b?detail(b):home()}else home();
+if(h!=='home'||!location.hash)window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
